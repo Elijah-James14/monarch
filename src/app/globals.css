@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Surface & Canvas — Deep Charcoal / Midnight Hierarchy */
+  --monarch-canvas: #0b0f13;
+  --monarch-surface-subtle: #10161d;
+  --monarch-surface: #141b24;
+  --monarch-surface-muted: #1b2430;
+  --monarch-surface-elevated: #1e2733;
+
+  /* Ink & Rules — Verified WCAG AA/AAA Contrast on Dark Grounds */
+  --monarch-ink: #f1f5f9;
+  --monarch-ink-secondary: #cbd5e1;
+  --monarch-ink-muted: #94a3b8;
+  --monarch-border: #232d3b;
+  --monarch-border-strong: #344254;
+  --monarch-border-control: #475569;
+
+  /* Brand Accent — Restrained Emerald + Muted Champagne-Bronze Anchor */
+  --monarch-brand: #10b981;
+  --monarch-brand-hover: #34d399;
+  --monarch-brand-ink: #031d14;
+  --monarch-brand-subtle: #0d2b22;
+  --monarch-brand-ink-subtle: #6ee7b7;
+  --monarch-brand-border: #195542;
+
+  --monarch-bronze: #d6ad78;
+  --monarch-bronze-subtle: #241d15;
+  --monarch-bronze-border: #4a3b27;
+
+  /* Semantic Finance Tokens */
+  --monarch-positive: #34d399;
+  --monarch-positive-bg: #0c261e;
+  --monarch-positive-border: #1b4d3e;
+
+  --monarch-warning: #fbbf24;
+  --monarch-warning-bg: #261e0d;
+  --monarch-warning-border: #5c4619;
+
+  --monarch-negative: #f87171;
+  --monarch-negative-bg: #291418;
+  --monarch-negative-border: #61262e;
+
+  --monarch-info: #93c5fd;
+  --monarch-info-bg: #132033;
+  --monarch-info-border: #2a4365;
+
+  /* Chart Surface & Series Tokens */
+  --monarch-chart-grid: #1f2835;
+  --monarch-chart-axis: #94a3b8;
+  --monarch-chart-axis-line: #344254;
+  --monarch-chart-cursor: #1b2430;
+  --monarch-chart-emerald: #10b981;
+  --monarch-chart-emerald-soft: #34d399;
+  --monarch-chart-blue: #60a5fa;
+  --monarch-chart-slate: #64748b;
+  --monarch-chart-amber: #fbbf24;
+  --monarch-chart-coral: #f87171;
+
+  /* Controlled Dark Elevation */
+  --monarch-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.28);
+  --monarch-shadow-sm: 0 4px 12px 0 rgb(0 0 0 / 0.36), 0 1px 3px 0 rgb(0 0 0 / 0.24);
+}
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--monarch-canvas);
+  --color-surface: var(--monarch-surface);
+  --color-surface-muted: var(--monarch-surface-muted);
+  --color-surface-subtle: var(--monarch-surface-subtle);
+  --color-surface-elevated: var(--monarch-surface-elevated);
+
+  --color-ink: var(--monarch-ink);
+  --color-ink-secondary: var(--monarch-ink-secondary);
+  --color-ink-muted: var(--monarch-ink-muted);
+
+  --color-border: var(--monarch-border);
+  --color-border-strong: var(--monarch-border-strong);
+  --color-border-control: var(--monarch-border-control);
+
+  --color-brand: var(--monarch-brand);
+  --color-brand-hover: var(--monarch-brand-hover);
+  --color-brand-ink: var(--monarch-brand-ink);
+  --color-brand-subtle: var(--monarch-brand-subtle);
+  --color-brand-ink-subtle: var(--monarch-brand-ink-subtle);
+  --color-brand-border: var(--monarch-brand-border);
+
+  --color-bronze: var(--monarch-bronze);
+  --color-bronze-subtle: var(--monarch-bronze-subtle);
+  --color-bronze-border: var(--monarch-bronze-border);
+
+  --color-positive: var(--monarch-positive);
+  --color-positive-bg: var(--monarch-positive-bg);
+  --color-positive-border: var(--monarch-positive-border);
+
+  --color-warning: var(--monarch-warning);
+  --color-warning-bg: var(--monarch-warning-bg);
+  --color-warning-border: var(--monarch-warning-border);
+
+  --color-negative: var(--monarch-negative);
+  --color-negative-bg: var(--monarch-negative-bg);
+  --color-negative-border: var(--monarch-negative-border);
+
+  --color-info: var(--monarch-info);
+  --color-info-bg: var(--monarch-info-bg);
+  --color-info-border: var(--monarch-info-border);
+
+  --shadow-xs: var(--monarch-shadow-xs);
+  --shadow-sm: var(--monarch-shadow-sm);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--monarch-canvas);
+    color: var(--monarch-ink);
+    caret-color: var(--monarch-brand);
+    scrollbar-color: var(--monarch-border-strong) var(--monarch-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--monarch-border);
+  }
+
+  ::selection {
+    background-color: var(--monarch-brand-subtle);
+    color: var(--monarch-brand-ink-subtle);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.font-numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.ledger-total-rule {
+  border-bottom: 3px double var(--monarch-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --monarch-canvas: #ffffff;
+    --monarch-surface-subtle: #f8fafc;
+    --monarch-surface: #ffffff;
+    --monarch-surface-muted: #f1f5f9;
+    --monarch-surface-elevated: #ffffff;
+    --monarch-ink: #111827;
+    --monarch-ink-secondary: #374151;
+    --monarch-ink-muted: #4b5563;
+    --monarch-border: #d1d5db;
+    --monarch-border-strong: #9ca3af;
+    --monarch-border-control: #6b7280;
+    --monarch-brand: #047857;
+    --monarch-brand-ink: #ffffff;
+    --monarch-brand-subtle: #ecfdf5;
+    --monarch-brand-ink-subtle: #065f46;
+    --monarch-brand-border: #a7f3d0;
+    --monarch-bronze: #745633;
+    --monarch-bronze-subtle: #f6f1ea;
+    --monarch-bronze-border: #d6c3ab;
+    --monarch-positive: #065f46;
+    --monarch-positive-bg: #ecfdf5;
+    --monarch-positive-border: #a7f3d0;
+    --monarch-warning: #92400e;
+    --monarch-warning-bg: #fffbeb;
+    --monarch-warning-border: #fde68a;
+    --monarch-negative: #991b1b;
+    --monarch-negative-bg: #fef2f2;
+    --monarch-negative-border: #fecaca;
+    --monarch-info: #1e293b;
+    --monarch-info-bg: #f1f5f9;
+    --monarch-info-border: #cbd5e1;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11pt;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  [data-slot="ledger-card"] {
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+    border-color: #9ca3af !important;
+  }
+}
